@@ -22,7 +22,6 @@ public class Cashify_1 {
         //options.addArguments("--headless=new");
         WebDriver driver = new ChromeDriver();
 
-
         driver.get("https://www.cashify.in/sell-old-mobile-phone");
 
        String header= driver.findElement(By.xpath("//h1[@data-testid='test-banner-title']")).getText();
