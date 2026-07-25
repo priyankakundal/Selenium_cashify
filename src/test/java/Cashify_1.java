@@ -6,6 +6,11 @@ import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 
+import java.io.File;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.time.Duration;
 
 
@@ -17,12 +22,10 @@ public class Cashify_1 {
         //options.addArguments("--headless=new");
         WebDriver driver = new ChromeDriver();
 
-
         driver.get("https://www.cashify.in/sell-old-mobile-phone");
 
        String header= driver.findElement(By.xpath("//h1[@data-testid='test-banner-title']")).getText();
         Assert.assertEquals(header,"Sell Old Mobile Phone for Instant Cash" , "String verification failed");
-
 
         WebElement element = driver.findElement(By.xpath("//section//input[@placeholder='Search your Mobile Phone to sell']"));
 
@@ -67,6 +70,16 @@ public class Cashify_1 {
         //driver.findElement(By.xpath("//link[@href='/recycle_/_next/static/css/44c29708bf370b28.css']")).click();
 //driver.close();
         System.out.println(header);
+
+        Path screenshotDir = Paths.get("screenshots");
+        try {
+            Files.createDirectories(screenshotDir);
+
+            File src = ((TakesScreenshot) driver).getScreenshotAs(OutputType.FILE);
+            Files.copy(src.toPath(), screenshotDir.resolve("page.png"));
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
 
 
     }
