@@ -27,7 +27,6 @@ public class Cashify_1 {
        String header= driver.findElement(By.xpath("//h1[@data-testid='test-banner-title']")).getText();
         Assert.assertEquals(header,"Sell Old Mobile Phone for Instant Cash" , "String verification failed");
 
-
         WebElement element = driver.findElement(By.xpath("//section//input[@placeholder='Search your Mobile Phone to sell']"));
 
         Actions actions=new Actions(driver);
