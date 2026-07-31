@@ -1,25 +1,17 @@
 package base;
 
-import driver.DriverFactory;
+//import driver.DriverFactory;
 import org.openqa.selenium.WebDriver;
-import org.testng.annotations.AfterMethod;
-import org.testng.annotations.BeforeMethod;
+//import org.testng.annotations.AfterMethod;
+//import org.testng.annotations.BeforeMethod;
 
 public class BasePage {
 
     protected WebDriver driver;
 
-    @BeforeMethod
-    public void setup(){
 
-        driver= DriverFactory.initDriver();
+    public BasePage(WebDriver driver){
 
-    }
-
-    @AfterMethod
-    public void tearDown(){
-
-        DriverFactory.quitDriver();
-
+        this.driver=driver;
     }
 }
