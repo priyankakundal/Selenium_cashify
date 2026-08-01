@@ -1,6 +1,7 @@
 import base.BaseTest;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
@@ -29,25 +30,36 @@ public class CashifyLogin extends BaseTest {
 
         Login login= new Login(driver);
        login.cashLogin();
-        login.cashPhone("990078");
 
+       //to check continue button is disabled when phone number not entered
+    //Assert.assertFalse(login.isContinueButtonEnabled());
+
+
+        login.cashPhone("990078");
         //to check validations on login pop up
-   // login.cashPhone("99778");
+
     login.cashCont();
 
     String validPhone= driver.findElement(By.xpath("//span[@class='caption3 mt-1 text-error-text-light']")).getText();
-    System.out.println(validPhone);
+    logger.info("Valid phone number entered : {}" , validPhone);
     Assert.assertEquals(validPhone, "Invalid Mobile number");
+
+    //now entering valid mobile
+    login.cashPhone("9900788909");
 
 
 
         login.cashCheck();
+
+        /*
     try {
         Thread.sleep(2000);
     } catch (InterruptedException e) {
         e.printStackTrace();
     }
+    Assert.assertFalse(login.isContinueButtonEnabled());
 
+         */
         login.cashCheck();
         login.cashCont();
 

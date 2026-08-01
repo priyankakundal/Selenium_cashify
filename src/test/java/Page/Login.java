@@ -42,4 +42,8 @@ public class Login extends BasePage {
         driver.findElement(cont).click();
     }
 
+    public boolean isContinueButtonEnabled() {
+        return driver.findElement(cont).isEnabled();
+    }
+
 }
