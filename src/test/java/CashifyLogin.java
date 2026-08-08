@@ -16,30 +16,21 @@ public class CashifyLogin extends BaseTest {
 @Test
     public void LoginTest(){
 
-
         driver.get("https://www.cashify.in/");
-
-
-
-
         WebDriverWait wait= new WebDriverWait(driver, Duration.ofSeconds(3));
-
         wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//span[@class='inherit text-cta-text body4 py-1.5 px-4']")));
 
-
         Login login= new Login(driver);
-       login.cashLogin();
+        login.cashLogin();
         login.cashPhone("990078");
 
         //to check validations on login pop up
-   // login.cashPhone("99778");
-    login.cashCont();
+        //login.cashPhone("99778");
+        login.cashCont();
 
     String validPhone= driver.findElement(By.xpath("//span[@class='caption3 mt-1 text-error-text-light']")).getText();
     System.out.println(validPhone);
     Assert.assertEquals(validPhone, "Invalid Mobile number");
-
-
 
         login.cashCheck();
     try {
@@ -47,7 +38,6 @@ public class CashifyLogin extends BaseTest {
     } catch (InterruptedException e) {
         e.printStackTrace();
     }
-
         login.cashCheck();
         login.cashCont();
 
